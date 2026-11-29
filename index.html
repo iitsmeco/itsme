@@ -5268,6 +5268,36 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <style id="absolute-final-card-grid-20261129">
+html {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  overscroll-behavior-x: none;
+}
+
+body {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-x: none;
+}
+
+header,
+main,
+.home-content,
+#productCarouselSection,
+#magmaticHomeSection,
+#menMagneticHomeSection,
+#outletPage {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
 :root {
   --final-shop-card-width: 320px;
   --final-shop-card-height: 520px;
@@ -5289,6 +5319,23 @@ document.addEventListener('DOMContentLoaded', function () {
   scroll-snap-type: x mandatory !important;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+}
+
+#magmaticHomeSection .card-holders-swipe,
+#menMagneticHomeSection .men-cardholder-grid {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 8px 0 18px !important;
+}
+
+#productCarouselSection .product-carousel,
+#productCarouselSection .carousel-viewport {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 #carouselTrack > .carousel-slide,
@@ -5411,17 +5458,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   #outletPage .outlet-products {
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
     width: 100% !important;
     max-width: none !important;
   }
 
   #outletPage .outlet-products > .product-card {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
+    width: min(88vw, 440px) !important;
+    min-width: min(88vw, 440px) !important;
+    max-width: min(88vw, 440px) !important;
+    margin: 0 auto !important;
   }
 
   #carouselTrack .product-card > img,
