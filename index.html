@@ -4667,17 +4667,21 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
     padding-right: 3.5% !important;
   }
   #menMagneticHomeSection .men-cardholder-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 8px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
     margin: 0;
     padding: 0;
-    overflow: visible;
-    scroll-snap-type: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
   }
   #menMagneticHomeSection .men-cardholder-grid > .men-cardholder-card {
-    width: 100% !important;
+    flex: 0 0 calc((100% - 8px) / 2) !important;
+    width: auto !important;
     min-width: 0 !important;
+    scroll-snap-align: start;
     max-width: none !important;
     height: auto !important;
     min-height: 0 !important;
