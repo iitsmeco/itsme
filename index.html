@@ -5017,5 +5017,187 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
   }
 }
 </style>
+<style id="all-home-product-cards-final-20261129">
+#carouselTrack > .carousel-slide,
+#magmaticHomeSection .card-holders-swipe > .product-card,
+#menMagneticHomeSection .men-cardholder-grid > .product-card {
+  box-sizing: border-box !important;
+  flex: 0 0 min(360px, 28vw) !important;
+  width: min(360px, 28vw) !important;
+  min-width: min(360px, 28vw) !important;
+  max-width: min(360px, 28vw) !important;
+  margin: 0 !important;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#carouselTrack > .carousel-slide > .product-card,
+#magmaticHomeSection .card-holders-swipe > .product-card,
+#menMagneticHomeSection .men-cardholder-grid > .product-card {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 560px !important;
+  min-height: 560px !important;
+  max-height: 560px !important;
+  padding: 16px !important;
+  overflow: hidden !important;
+}
+
+#carouselTrack .product-card > img,
+#magmaticHomeSection .product-card > img,
+#menMagneticHomeSection .product-card > img {
+  box-sizing: border-box !important;
+  flex: 0 0 280px !important;
+  width: 100% !important;
+  height: 280px !important;
+  min-height: 280px !important;
+  max-height: 280px !important;
+  margin: 0 0 10px !important;
+  object-fit: contain !important;
+  background: #fffcf7;
+}
+
+#carouselTrack .product-card > .add,
+#magmaticHomeSection .product-card > .add,
+#menMagneticHomeSection .product-card > .add {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  margin-top: auto !important;
+}
+
+@media (max-width: 650px) {
+  #carouselTrack > .carousel-slide,
+  #magmaticHomeSection .card-holders-swipe > .product-card,
+  #menMagneticHomeSection .men-cardholder-grid > .product-card {
+    flex-basis: min(82vw, 360px) !important;
+    width: min(82vw, 360px) !important;
+    min-width: min(82vw, 360px) !important;
+    max-width: min(82vw, 360px) !important;
+  }
+
+  #carouselTrack,
+  #magmaticHomeSection .card-holders-swipe,
+  #menMagneticHomeSection .men-cardholder-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #carouselTrack > .carousel-slide > .product-card,
+  #magmaticHomeSection .card-holders-swipe > .product-card,
+  #menMagneticHomeSection .men-cardholder-grid > .product-card {
+    height: 500px !important;
+    min-height: 500px !important;
+    max-height: 500px !important;
+    padding: 12px !important;
+  }
+
+  #carouselTrack .product-card > img,
+  #magmaticHomeSection .product-card > img,
+  #menMagneticHomeSection .product-card > img {
+    flex-basis: 250px !important;
+    height: 250px !important;
+    min-height: 250px !important;
+    max-height: 250px !important;
+  }
+
+  #carouselTrack .product-card > .product-name,
+  #magmaticHomeSection .product-card > .product-name,
+  #menMagneticHomeSection .product-card > .product-name {
+    min-height: 2.5em !important;
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+
+  #carouselTrack::-webkit-scrollbar,
+  #magmaticHomeSection .card-holders-swipe::-webkit-scrollbar,
+  #menMagneticHomeSection .men-cardholder-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+</style>
+<style id="outlet-add-button-visible-20261129">
+.drawer {
+  z-index: 100001 !important;
+}
+#outletPage .outlet-products > .product-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 620px !important;
+  min-height: 620px !important;
+  max-height: 620px !important;
+  overflow: hidden !important;
+}
+#outletPage .product-card > .outlet-photo-grid {
+  flex: 0 0 270px !important;
+  height: 270px !important;
+  min-height: 270px !important;
+  max-height: 270px !important;
+}
+#outletPage .product-card > .add {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 46px !important;
+  margin-top: auto !important;
+}
+@media (max-width: 650px) {
+  #outletPage .outlet-products > .product-card {
+    width: min(88vw, 440px) !important;
+    min-width: min(88vw, 440px) !important;
+    max-width: min(88vw, 440px) !important;
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: 560px !important;
+  }
+  #outletPage .product-card > .outlet-photo-grid {
+    flex-basis: 230px !important;
+    height: 230px !important;
+    min-height: 230px !important;
+    max-height: 230px !important;
+  }
+}
+</style>
+<script id="final-cart-open-fix-20261129">
+document.addEventListener('DOMContentLoaded', function () {
+  window.openBag = function () {
+    var drawer = document.getElementById('drawer') || document.querySelector('.drawer');
+    if (!drawer) return;
+    drawer.classList.add('open');
+    drawer.style.display = 'flex';
+  };
+
+  window.closeBag = function () {
+    var drawer = document.getElementById('drawer') || document.querySelector('.drawer');
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    drawer.style.display = '';
+  };
+});
+</script>
 </body>
 </html>
