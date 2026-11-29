@@ -5224,9 +5224,36 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
 </style>
 <script id="final-cart-open-fix-20261129">
 document.addEventListener('DOMContentLoaded', function () {
+  var lockedScrollPosition = 0;
+
+  function lockPageBehindCart() {
+    if (document.body.classList.contains('cart-scroll-locked')) return;
+    lockedScrollPosition = window.scrollY || document.documentElement.scrollTop || 0;
+    document.body.classList.add('cart-scroll-locked');
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + lockedScrollPosition + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function unlockPageBehindCart() {
+    if (!document.body.classList.contains('cart-scroll-locked')) return;
+    document.body.classList.remove('cart-scroll-locked');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.overflow = document.body.classList.contains('outlet-page-open') ? 'hidden' : '';
+    window.scrollTo(0, lockedScrollPosition);
+  }
+
   window.openBag = function () {
     var drawer = document.getElementById('drawer') || document.querySelector('.drawer');
     if (!drawer) return;
+    lockPageBehindCart();
     drawer.classList.add('open');
     drawer.style.display = 'flex';
   };
@@ -5236,6 +5263,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!drawer) return;
     drawer.classList.remove('open');
     drawer.style.display = '';
+    unlockPageBehindCart();
   };
 });
 </script>
@@ -5440,6 +5468,21 @@ document.addEventListener('DOMContentLoaded', function () {
 #magmaticHomeSection .card-holders-swipe::-webkit-scrollbar,
 #menMagneticHomeSection .men-cardholder-grid::-webkit-scrollbar {
   display: none !important;
+}
+
+body.cart-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+.drawer {
+  overscroll-behavior: contain !important;
+  touch-action: none;
+}
+
+.drawer .bag-panel {
+  overscroll-behavior: contain !important;
+  touch-action: pan-y;
 }
 </style>
 </body>
