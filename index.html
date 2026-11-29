@@ -4669,6 +4669,7 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
   #menMagneticHomeSection .men-cardholder-grid {
     display: flex;
     flex-wrap: nowrap;
+    align-items: stretch;
     justify-content: flex-start;
     gap: 8px;
     margin: 0;
@@ -4679,7 +4680,8 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
   }
   #menMagneticHomeSection .men-cardholder-grid > .men-cardholder-card {
     flex: 0 0 calc((100% - 8px) / 2) !important;
-    width: auto !important;
+    align-self: stretch;
+    width: calc((100% - 8px) / 2) !important;
     min-width: 0 !important;
     scroll-snap-align: start;
     max-width: none !important;
@@ -4692,6 +4694,8 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
     border-radius: 24px !important;
   }
   #menMagneticHomeSection .men-cardholder-grid > .men-cardholder-card > img {
+    flex: none;
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     aspect-ratio: 1.25 / 1;
@@ -4735,6 +4739,73 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
     padding: 8px 4px;
     font-size: 10px;
     letter-spacing: 1.2px;
+  }
+}
+</style>
+<style id="site-product-card-sizes">
+:root {
+  --shop-card-width: min(28vw, 360px);
+  --shop-card-height: 500px;
+  --shop-card-image-height: 245px;
+  --shop-card-padding: 16px;
+}
+:is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection) .carousel-slide,
+:is(#magmaticHomeSection, #menMagneticHomeSection) :is(.card-holders-swipe, .men-cardholder-grid) > .product-card {
+  flex: 0 0 var(--shop-card-width) !important;
+  margin: 0 !important;
+}
+#carouselTrack > .carousel-slide,
+:is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection, #outletPage) :is(.carousel-slide, .card-holders-swipe, .men-cardholder-grid, .outlet-products) > .product-card {
+  box-sizing: border-box;
+  width: var(--shop-card-width) !important;
+  min-width: var(--shop-card-width) !important;
+  max-width: var(--shop-card-width) !important;
+}
+:is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection, #outletPage) :is(.carousel-slide, .card-holders-swipe, .men-cardholder-grid, .outlet-products) > .product-card {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  height: var(--shop-card-height) !important;
+  min-height: var(--shop-card-height) !important;
+  max-height: var(--shop-card-height) !important;
+  padding: var(--shop-card-padding) !important;
+}
+:is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection, #outletPage) :is(.carousel-slide, .card-holders-swipe, .men-cardholder-grid, .outlet-products) > .product-card > :is(img, .outlet-photo-grid) {
+  flex: 0 0 var(--shop-card-image-height);
+  width: 100% !important;
+  height: var(--shop-card-image-height) !important;
+  min-height: var(--shop-card-image-height) !important;
+  margin: 0 0 8px !important;
+  object-fit: contain;
+}
+#outletPage .outlet-photo-grid img {
+  height: var(--shop-card-image-height);
+}
+:is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection, #outletPage) .product-card > .add {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  margin-top: auto !important;
+}
+@media (max-width: 650px) {
+  :root {
+    --shop-card-width: calc(46.5vw - 4px);
+    --shop-card-height: 390px;
+    --shop-card-image-height: clamp(92px, 27vw, 148px);
+    --shop-card-padding: 8px;
+  }
+  :is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection, #outletPage) .product-card > .product-name {
+    min-height: 2.5em;
+    font-size: clamp(12px, 3.45vw, 16px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  :is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection, #outletPage) .product-card .price :is(.old-price, .sale-price) {
+    font-size: clamp(11px, 3.5vw, 17px) !important;
+  }
+  :is(#carouselTrack, #magmaticHomeSection, #menMagneticHomeSection, #outletPage) .product-card > .add {
+    font-size: 10px;
+    padding-inline: 4px;
   }
 }
 </style>
