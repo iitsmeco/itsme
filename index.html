@@ -1394,6 +1394,121 @@ button:active,
   }
 }
 </style>
+<style id="final-equal-product-cards-20261129">
+/* Stable, equal product cards across the home page. */
+:root {
+  --final-card-width: min(360px, 28vw);
+  --final-card-height: 520px;
+  --final-card-image-height: 270px;
+}
+
+#carouselTrack > .carousel-slide,
+#magmaticHomeSection .card-holders-swipe > .product-card,
+#menMagneticHomeSection .men-cardholder-grid > .product-card {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--final-card-width) !important;
+  width: var(--final-card-width) !important;
+  min-width: var(--final-card-width) !important;
+  max-width: var(--final-card-width) !important;
+  margin: 0 !important;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#carouselTrack > .carousel-slide > .product-card,
+#magmaticHomeSection .card-holders-swipe > .product-card,
+#menMagneticHomeSection .men-cardholder-grid > .product-card,
+#outletPage .outlet-products > .product-card {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: var(--final-card-height) !important;
+  min-height: var(--final-card-height) !important;
+  max-height: var(--final-card-height) !important;
+  padding: 16px !important;
+  overflow: hidden !important;
+}
+
+#carouselTrack .product-card > img,
+#magmaticHomeSection .product-card > img,
+#menMagneticHomeSection .product-card > img,
+#outletPage .product-card > .outlet-photo-grid {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--final-card-image-height) !important;
+  width: 100% !important;
+  height: var(--final-card-image-height) !important;
+  min-height: var(--final-card-image-height) !important;
+  max-height: var(--final-card-image-height) !important;
+  margin: 0 0 10px !important;
+  object-fit: contain !important;
+  background: #fffcf7;
+}
+
+#outletPage .outlet-photo-grid img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  object-fit: contain !important;
+}
+
+#carouselTrack .product-card > .add,
+#magmaticHomeSection .product-card > .add,
+#menMagneticHomeSection .product-card > .add,
+#outletPage .product-card > .add {
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin-top: auto !important;
+}
+
+@media (max-width: 650px) {
+  :root {
+    --final-card-width: min(82vw, 340px);
+    --final-card-height: 450px;
+    --final-card-image-height: 220px;
+  }
+
+  #carouselTrack,
+  #magmaticHomeSection .card-holders-swipe,
+  #menMagneticHomeSection .men-cardholder-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #menMagneticHomeSection .men-cardholder-grid {
+    margin: 0 -7% !important;
+    padding: 8px 7% 24px !important;
+  }
+
+  #carouselTrack::-webkit-scrollbar,
+  #magmaticHomeSection .card-holders-swipe::-webkit-scrollbar,
+  #menMagneticHomeSection .men-cardholder-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  #carouselTrack .product-card > .product-name,
+  #magmaticHomeSection .product-card > .product-name,
+  #menMagneticHomeSection .product-card > .product-name,
+  #outletPage .product-card > .product-name {
+    min-height: 2.5em !important;
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
 </head>
 <body>
 <div aria-label="Brand message" class="top-marquee">
