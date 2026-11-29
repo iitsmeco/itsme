@@ -1301,6 +1301,99 @@ button:active,
 #blueWavesCartRow, #pinkDoodlesCartRow, #burgundyLaceCartRow,
 #ivoryLaceCartRow { display:none !important; }
 </style>
+<style id="critical-mobile-product-layout">
+:root {
+  --shop-card-width: min(28vw, 360px);
+  --shop-card-height: 500px;
+  --shop-card-image-height: 245px;
+  --shop-card-padding: 16px;
+}
+#menMagneticHomeSection .men-cardholder-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+#menMagneticHomeSection .men-cardholder-grid::-webkit-scrollbar {
+  display: none;
+}
+#carouselTrack > .carousel-slide,
+#magmaticHomeSection .card-holders-swipe > .product-card,
+#menMagneticHomeSection .men-cardholder-grid > .product-card {
+  box-sizing: border-box;
+  flex: 0 0 var(--shop-card-width) !important;
+  width: var(--shop-card-width) !important;
+  min-width: var(--shop-card-width) !important;
+  max-width: var(--shop-card-width) !important;
+  scroll-snap-align: start;
+}
+#carouselTrack > .carousel-slide > .product-card,
+#magmaticHomeSection .card-holders-swipe > .product-card,
+#menMagneticHomeSection .men-cardholder-grid > .product-card,
+#outletPage .outlet-products > .product-card {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  height: var(--shop-card-height) !important;
+  min-height: var(--shop-card-height) !important;
+  max-height: var(--shop-card-height) !important;
+  padding: var(--shop-card-padding) !important;
+}
+#carouselTrack .product-card > img,
+#magmaticHomeSection .product-card > img,
+#menMagneticHomeSection .product-card > img,
+#outletPage .product-card > .outlet-photo-grid {
+  flex: 0 0 var(--shop-card-image-height);
+  width: 100% !important;
+  height: var(--shop-card-image-height) !important;
+  min-height: var(--shop-card-image-height) !important;
+  margin: 0 0 8px !important;
+  object-fit: contain;
+}
+#outletPage .outlet-photo-grid img {
+  height: var(--shop-card-image-height);
+}
+#carouselTrack .product-card > .add,
+#magmaticHomeSection .product-card > .add,
+#menMagneticHomeSection .product-card > .add,
+#outletPage .product-card > .add {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  margin-top: auto !important;
+}
+@media (max-width: 650px) {
+  :root {
+    --shop-card-width: calc(46.5vw - 4px);
+    --shop-card-height: 390px;
+    --shop-card-image-height: clamp(92px, 27vw, 148px);
+    --shop-card-padding: 8px;
+  }
+  #menMagneticHomeSection {
+    padding-left: 3.5% !important;
+    padding-right: 3.5% !important;
+  }
+  #menMagneticHomeSection .men-cardholder-grid {
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+  #carouselTrack .product-card > .product-name,
+  #magmaticHomeSection .product-card > .product-name,
+  #menMagneticHomeSection .product-card > .product-name,
+  #outletPage .product-card > .product-name {
+    min-height: 2.5em;
+    font-size: clamp(12px, 3.45vw, 16px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
 </head>
 <body>
 <div aria-label="Brand message" class="top-marquee">
