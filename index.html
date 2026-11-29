@@ -4662,10 +4662,14 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
 </style>
 <style id="men-mobile-grid">
 @media (max-width: 650px) {
+  #menMagneticHomeSection {
+    padding-left: 3.5% !important;
+    padding-right: 3.5% !important;
+  }
   #menMagneticHomeSection .men-cardholder-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 10px 8px;
     margin: 0;
     padding: 0;
     overflow: visible;
@@ -4679,30 +4683,54 @@ body.itsme-product-detail-open #menMagneticHomeSection{display:none!important}
     min-height: 0 !important;
     max-height: none !important;
     margin: 0;
-    padding: 8px !important;
+    padding: 10px 8px 12px !important;
+    box-sizing: border-box;
+    border-radius: 24px !important;
   }
   #menMagneticHomeSection .men-cardholder-grid > .men-cardholder-card > img {
     height: auto !important;
     min-height: 0 !important;
-    aspect-ratio: 1;
-    margin: 0 !important;
+    aspect-ratio: 1.25 / 1;
+    object-fit: contain !important;
+    margin: 0 0 6px !important;
   }
   #menMagneticHomeSection .men-cardholder-card .product-name {
-    min-height: 2.6em;
-    font-size: clamp(12px, 3.5vw, 17px);
-    line-height: 1.3;
+    min-height: 2.5em;
+    font-size: clamp(12px, 3.45vw, 16px);
+    line-height: 1.25;
+    margin: 4px 0 !important;
     overflow-wrap: anywhere;
   }
   #menMagneticHomeSection .men-cardholder-grid > .product-card > .preorder-badge {
     position: static;
-    font-size: 10px;
-    margin: 4px 0;
+    font-size: 9px;
+    padding: 6px 10px;
+    margin: 3px 0 5px;
+  }
+  #menMagneticHomeSection .men-cardholder-card .price {
+    display: flex !important;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: nowrap !important;
+    gap: 7px;
+    width: 100%;
+    min-height: 0 !important;
+    margin: 3px 0 9px !important;
+    white-space: nowrap;
+  }
+  #menMagneticHomeSection .men-cardholder-card .old-price {
+    font-size: clamp(12px, 3.6vw, 16px) !important;
+  }
+  #menMagneticHomeSection .men-cardholder-card .sale-price {
+    font-size: clamp(16px, 4.8vw, 21px) !important;
   }
   #menMagneticHomeSection .men-cardholder-card .add {
     width: 100%;
     min-width: 0;
+    min-height: 42px !important;
     padding: 8px 4px;
-    font-size: 11px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
   }
 }
 </style>
