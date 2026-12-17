@@ -1426,7 +1426,7 @@ button:active,
 <div class="noir-vanity-title" style="position:relative;z-index:4;display:flex;align-items:center;justify-content:center;flex:0 0 48px;margin:4px 0 2px;font:clamp(18px,5vw,26px)/1.15 Georgia,serif;color:#754c35"><span>it’s me — <strong>Noir Vanity</strong></span></div>
 <div class="noir-vanity-size">21.5 L × 12.5 W × 14 H cm</div>
 <div class="price"><span class="old-price">2,180 EGP</span> <span class="sale-price">1,880 EGP</span></div>
-<button class="add carousel-add" data-product="noirVanity" type="button">ADD TO CART</button>
+<button class="add carousel-add sold-out-button" data-product="noirVanity" type="button" disabled aria-disabled="true">SOLD OUT</button>
 </div>
 </article>
 
@@ -1661,7 +1661,7 @@ button:active,
 <p class="noir-vanity-description">A structured black vanity bag with a removable organizer, brush holders and roomy compartments for everyday makeup and travel essentials.</p>
 <div class="noir-vanity-detail-size">21.5 L × 12.5 W × 14 H cm</div>
 <div class="price"><span class="old-price">2,180 EGP</span> <span class="sale-price">1,880 EGP</span></div>
-<button class="add" data-product="noirVanity" type="button">ADD TO CART</button>
+<button class="add sold-out-button" data-product="noirVanity" type="button" disabled aria-disabled="true">SOLD OUT</button>
 <div class="noir-vanity-features"><h3>Product Details</h3><ul><li>Structured black exterior</li><li>Removable inner organizer</li><li>Dedicated brush holders</li><li>Top handle and double-zip closure</li></ul></div>
 </div>
 </div>
@@ -2584,7 +2584,7 @@ window.addToCart = function(){
   }
 
   window.addProductToCart = function(product){
-    if(product==='amor'||product==='blushFawn') return false;
+    if(product==='amor'||product==='blushFawn'||product==='noirVanity') return false;
     if(!(product in cart)) return;
     cart[product] += 1;
     updateCartUI();
@@ -3281,7 +3281,7 @@ document.addEventListener('DOMContentLoaded',function(){
   window.addProductToCart=p=>{
     if(p==='vanillaPup'||p==='noirPup') return false;
     if(!(p in state)) p='amor';
-    if(p==='amor'||p==='blushFawn') return false;
+    if(p==='amor'||p==='blushFawn'||p==='noirVanity') return false;
     if(bagLimits[p] && state[p]>=bagLimits[p]){alert("Only "+bagLimits[p]+" available.");return false;}
     if((p==='outlet1'||p==='outlet2'||p==='outlet3'||p==='outlet4'||p==='outlet5') && state[p]>=1){alert('Only 1 available for this outlet item.');return;}
     if(caseModels[p]) caseModels[p].push(currentCaseModel(p));
@@ -3296,7 +3296,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(n<0 && caseModels[p]){ for(let i=0;i<Math.min(-n,caseModels[p].length);i++) caseModels[p].pop(); }
       if(n>0 && caseModels[p]){ for(let i=0;i<n;i++) caseModels[p].push(currentCaseModel(p)); }
       const next=Math.max(0,state[p]+n);
-      if(p==='amor'||p==='blushFawn') return;
+      if(p==='amor'||p==='blushFawn'||p==='noirVanity') return;
       state[p]=bagLimits[p]?Math.min(bagLimits[p],next):(p==='outlet1'||p==='outlet2'||p==='outlet3'||p==='outlet4'||p==='outlet5')?Math.min(1,next):next;
       render();
     }
